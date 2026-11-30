@@ -138,16 +138,12 @@ function UniverseScene({ mode, scale, step, centerId, neighborIds, onGalaxySelec
 function StepActivity({ step, onNext, onReset }) {
   const isLast = step === STEP_COUNT - 1
   return <>
-    <section className="exp-action-box action-pulse">
-      <strong>{isLast ? '현재의 우주에 도착했어요.' : step === 0 ? '빅뱅 직후부터 시간을 흘려보세요.' : '시간을 한 단계 더 흘려보세요.'}</strong>
-      <span>{step + 1} / {STEP_COUNT}</span>
-    </section>
     <div className="exp-step-track" aria-label={`우주 팽창 ${step + 1}단계`}>
       {STEP_SCALES.map((_, index) => <i key={index} className={index <= step ? 'filled' : ''} />)}
     </div>
     <div className="exp-playback compact">
-      {!isLast && <button className="primary action-pulse" onClick={onNext}>시간 흐르기 →</button>}
-      {isLast && <button className="action-pulse" onClick={onReset}>↺ 처음부터 보기</button>}
+      {!isLast && <button className="primary action-pulse" onClick={onNext}>시간의 흐름 →</button>}
+      {isLast && <button onClick={onReset}>↺ 처음부터 보기</button>}
     </div>
   </>
 }
