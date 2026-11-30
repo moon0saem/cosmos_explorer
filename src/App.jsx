@@ -959,7 +959,7 @@ function AddressPrelude({ onComplete }) {
   )
 }
 
-function IntroScreen({ phase, leaving, onStart, onMilkyWay, onPreludeComplete }) {
+function IntroScreen({ phase, leaving, onStart, onMilkyWay, onExpansion, onPreludeComplete }) {
   if (phase === 'address') {
     return (
       <section className={`intro-screen address-prelude ${leaving ? 'is-leaving' : ''}`} aria-label="나의 우주 주소 탐사 소개">
@@ -1002,6 +1002,9 @@ function IntroScreen({ phase, leaving, onStart, onMilkyWay, onPreludeComplete })
           </button>
           <button className="intro-choice" onClick={onMilkyWay} disabled={leaving}>
             <span><strong>내가 살고 있는 우리은하</strong><small>우리은하는 어떤 모습이고, 그 안에는 무엇이 있을까?</small></span><i aria-hidden="true">→</i>
+          </button>
+          <button className="intro-choice expansion-choice" onClick={onExpansion} disabled={leaving}>
+            <span><strong>팽창하는 우주</strong><small>은하들은 왜 서로 멀어지고 있을까?</small></span><i aria-hidden="true">→</i>
           </button>
         </div>
       </div>
@@ -1188,6 +1191,10 @@ export default function App() {
     window.location.hash = '/milky-way'
   }, [])
 
+  const startExpansionExploration = useCallback(() => {
+    window.location.hash = '/expansion'
+  }, [])
+
   useEffect(() => () => window.clearTimeout(introTimer.current), [])
 
   useEffect(() => {
@@ -1231,7 +1238,7 @@ export default function App() {
       {!showIntro && <ExplorationTutorial key={tutorialStep ?? 'complete'} step={tutorialStep} />}
       <p className="scale-note">천체의 표시 크기는 실제 비율과 다르며 관찰하기 쉽게 조정되어 있습니다. 성단·성운·외부 은하 사진은 지구에서 관측한 2차원 모습으로, 화면의 깊이는 실제 3차원 구조와 다를 수 있습니다.</p>
       <ObservableUniverseNotice zoomLevel={zoomLevel} />
-      {showIntro && <IntroScreen phase={introPhase} leaving={introLeaving} onStart={startExploration} onMilkyWay={startMilkyWayExploration} onPreludeComplete={completeAddressPrelude} />}
+      {showIntro && <IntroScreen phase={introPhase} leaving={introLeaving} onStart={startExploration} onMilkyWay={startMilkyWayExploration} onExpansion={startExpansionExploration} onPreludeComplete={completeAddressPrelude} />}
     </main>
   )
 }

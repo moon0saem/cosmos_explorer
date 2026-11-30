@@ -177,7 +177,8 @@ canvas { position: absolute; inset: 0; }
 .tap-picture .gesture-finger { right: 17px; top: 26px; transform: rotate(17deg); }
 .tap-picture > b { left: 26px; top: 18px; width: 24px; height: 24px; border: 1px solid rgba(123,228,255,.75); border-radius: 50%; animation: gesture-tap 1.7s ease-out infinite; }
 @keyframes gesture-tap { 0% { opacity: 0; transform: scale(.35); } 35% { opacity: 1; } 100% { opacity: 0; transform: scale(1.25); } }
-.intro-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 310px)); gap: 11px; margin-top: 27px; animation: intro-rise .8s .68s both; }
+.intro-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 250px)); gap: 11px; margin-top: 27px; animation: intro-rise .8s .68s both; }
+.intro-choice.expansion-choice { border-color: rgba(123,228,255,.3); background: linear-gradient(135deg, rgba(31,82,111,.28), rgba(26,42,78,.22)); }
 .intro-choice { display: flex; align-items: center; justify-content: space-between; min-height: 66px; padding: 12px 14px 12px 17px; color: #cbd7e7; border: 1px solid rgba(172,199,230,.2); border-radius: 9px; background: rgba(255,255,255,.035); font-size: 12px; font-weight: 750; letter-spacing: .025em; cursor: pointer; transition: transform .22s, border-color .22s, color .22s, background .22s, box-shadow .22s; }
 .intro-choice > span { display: grid; gap: 4px; text-align: left; }
 .intro-choice > span strong { font-size: 12px; font-weight: 760; }
@@ -422,7 +423,7 @@ canvas { position: absolute; inset: 0; }
   .intro-usage { grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(620px, 100%); margin-top: 13px; }
   .intro-usage article { grid-template-columns: 62px 1fr; min-height: 62px; padding: 4px 8px 4px 2px; }
   .gesture-picture { transform: scale(.72); }
-  .intro-choices { grid-template-columns: repeat(2, minmax(0, 255px)); width: min(530px, 100%); margin-top: 13px; }
+  .intro-choices { grid-template-columns: repeat(3, minmax(0, 220px)); width: min(690px, 100%); margin-top: 13px; }
   .intro-choice { min-height: 50px; padding-block: 7px; }
 }
 
